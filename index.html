@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magesh Kamalanathan | Software Testing, QA, Development & Project Management</title>
+<meta name="description" content="Portfolio of Magesh Kamalanathan, Business Technology Analyst in Mississauga, ON: software testing, quality assurance, test automation, development and project management.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314324f'/><text x='50%25' y='56%25' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%2338bdf8'>MK</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2740; --navy-2: #14324f; --ink: #18202b; --muted: #5b6878; --line: #e3e8ee;
+    --bg: #f7f9fb; --card: #ffffff; --accent: #0ea5b7; --accent-2: #38bdf8; --accent-soft: #e6f7f9;
+    --gold: #f2b84b; --radius: 14px; --shadow: 0 6px 24px rgba(15, 39, 64, .08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+         background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 88px 0; scroll-margin-top: 64px; }
+  .section-head { margin-bottom: 36px; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+  h2 { font-size: clamp(28px, 4vw, 38px); margin: 6px 0 8px; letter-spacing: -.02em; }
+  .sub { color: var(--muted); max-width: 680px; margin: 0; }
+
+  /* ---------- nav ---------- */
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(15, 39, 64, .94); backdrop-filter: blur(8px); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { color: #fff; font-weight: 700; text-decoration: none; letter-spacing: .02em; }
+  .logo span { color: var(--accent-2); }
+  .nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a { color: #cfe0ef; text-decoration: none; font-size: 14px; padding: 8px 10px; border-radius: 8px; }
+  .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(255,255,255,.08); }
+  .menu-btn { display: none; background: none; border: 0; color: #fff; font-size: 26px; cursor: pointer; }
+
+  /* ---------- hero ---------- */
+  .hero { background: radial-gradient(1000px 500px at 80% -10%, #1d4d75 0%, transparent 60%), var(--navy);
+          color: #fff; padding: 110px 0 90px; position: relative; overflow: hidden; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(56, 189, 248, .12);
+           border: 1px solid rgba(56, 189, 248, .35); color: #bdeafe; padding: 6px 14px; border-radius: 999px; font-size: 13px; }
+  .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #34d399;
+                   box-shadow: 0 0 0 4px rgba(52, 211, 153, .2); animation: pulse 2s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); } }
+  .hello { margin: 26px 0 4px; color: #9fc2df; font-size: 18px; }
+  .hero h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -.03em; }
+  .hero h1 em { font-family: Fraunces, Georgia, serif; font-weight: 500; color: var(--accent-2); }
+  .roles { font-size: clamp(17px, 2.2vw, 21px); color: #d7e6f3; min-height: 1.6em; }
+  .roles .cursor { display: inline-block; width: 2px; height: 1.1em; background: var(--accent-2); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero p.lead { max-width: 640px; color: #b8cde0; margin: 14px 0 30px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 600;
+         text-decoration: none; border: 1px solid transparent; transition: transform .15s, background .15s; cursor: pointer; font-size: 15px; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #0b8fa0; }
+  .btn-ghost { border-color: rgba(255,255,255,.35); color: #fff; }
+  .socials { display: flex; gap: 10px; margin-left: 8px; }
+  .icon-link { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 10px;
+               border: 1px solid rgba(255,255,255,.25); color: #fff; transition: background .15s; }
+  .icon-link:hover { background: rgba(255,255,255,.1); }
+  .icon-link svg { width: 19px; height: 19px; fill: currentColor; }
+  .scroll-cue { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); color: #8fb3d1; font-size: 12px;
+                text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 6px; letter-spacing: .1em; }
+  .scroll-cue span { width: 22px; height: 34px; border: 2px solid #8fb3d1; border-radius: 12px; position: relative; }
+  .scroll-cue span::after { content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 7px; margin-left: -2px;
+                            background: #8fb3d1; border-radius: 2px; animation: wheel 1.6s infinite; }
+  @keyframes wheel { to { transform: translateY(10px); opacity: 0; } }
+
+  /* ---------- about ---------- */
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
+  .taglines { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tag { background: var(--accent-soft); color: #0b7482; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .about-text p { margin: 0 0 14px; color: #2c3744; }
+  .about-text strong { color: var(--navy); }
+  .facts { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+  .facts h3 { margin: 0 0 12px; font-size: 16px; }
+  .facts dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; font-size: 14px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 500; }
+  .seeking { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .seeking span { border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px; font-size: 12.5px; background: #fbfcfd; }
+
+  /* ---------- skills ---------- */
+  .alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .hint { font-size: 13px; color: var(--muted); }
+  .skill-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .skill-group { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .skill-group h3 { margin: 0 0 12px; font-size: 15.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; font-size: 13px;
+          transition: all .15s; cursor: default; }
+  .chip:hover { background: var(--navy); color: #fff; border-color: var(--navy); transform: translateY(-2px); }
+  .soft { margin-top: 34px; }
+  .soft h3 { font-size: 18px; margin: 0 0 12px; }
+
+  /* ---------- timeline ---------- */
+  .timeline { position: relative; margin: 10px 0 26px; padding: 34px 0 10px; overflow-x: auto; }
+  .track { position: relative; display: flex; justify-content: space-between; min-width: 860px; padding: 0 20px; }
+  .track::before { content: ""; position: absolute; left: 20px; right: 20px; top: 21px; height: 3px;
+                   background: linear-gradient(90deg, var(--line), var(--accent), var(--navy)); border-radius: 2px; }
+  .stop { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 120px;
+          background: none; border: 0; cursor: pointer; font: inherit; color: inherit; }
+  .bubble { width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 3px solid var(--accent);
+            display: grid; place-items: center; font-size: 18px; transition: all .2s; }
+  .stop:hover .bubble, .stop.active .bubble { background: var(--navy); border-color: var(--navy); transform: scale(1.12); }
+  .stop .yr { margin-top: 10px; font-weight: 700; font-size: 13px; }
+  .stop .nm { font-size: 12px; color: var(--muted); text-align: center; line-height: 1.3; }
+  .stop.next .bubble { border-style: dashed; border-color: var(--muted); color: var(--muted); }
+  .role-card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+               border-radius: var(--radius); padding: 24px 28px; box-shadow: var(--shadow); }
+  .role-card h3 { margin: 0; font-size: 21px; }
+  .role-meta { color: var(--muted); font-size: 14px; margin: 4px 0 14px; }
+  .role-card ul { margin: 0; padding-left: 20px; }
+  .role-card li { margin-bottom: 6px; }
+  .progression { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; }
+  .progression span { font-size: 12.5px; background: var(--accent-soft); color: #0b7482; border-radius: 6px; padding: 2px 8px; }
+
+  /* ---------- achievements ---------- */
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .stat { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 24px 18px; text-align: center; }
+  .stat .num { font-size: 38px; font-weight: 700; color: var(--accent-2); letter-spacing: -.02em; }
+  .stat .lbl { font-size: 13.5px; color: #c7d9ea; }
+
+  /* ---------- cards ---------- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+          box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .card h3 { margin: 0 0 4px; font-size: 17.5px; }
+  .card .org { color: var(--muted); font-size: 14px; }
+  .card .when { font-size: 13px; color: var(--accent); font-weight: 600; margin-top: 8px; }
+  .card p { font-size: 14.5px; color: #2c3744; }
+  .cert { flex-direction: row; gap: 14px; align-items: center; }
+  .cert .ico { flex: none; width: 46px; height: 46px; border-radius: 12px; background: var(--accent-soft); display: grid; place-items: center; font-size: 22px; }
+  .cert h3 { font-size: 15.5px; }
+
+  /* ---------- projects ---------- */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .filter { border: 1px solid var(--line); background: #fff; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+            font: inherit; font-size: 14px; color: var(--ink); }
+  .filter.active, .filter:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .filter .n { opacity: .6; margin-left: 4px; }
+  #projectGrid, #moreGrid { align-items: start; }
+  .project .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .project .tags span { font-size: 12px; background: #eef2f6; border-radius: 6px; padding: 2px 8px; color: #334155; }
+  .metric { display: flex; align-items: baseline; gap: 8px; background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; margin: 4px 0 12px; }
+  .metric b { font-size: 22px; color: #0b7482; white-space: nowrap; }
+  .metric small { color: #31535a; font-size: 13px; }
+  .project-actions { margin-top: auto; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+  .gh { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; font-size: 14px; color: var(--navy); text-decoration: none; }
+  .gh svg { width: 17px; height: 17px; fill: currentColor; }
+  .gh:hover { color: var(--accent); }
+  .toggle { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  .case { display: none; border-top: 1px dashed var(--line); margin-top: 14px; padding-top: 12px; font-size: 14px; }
+  .case.open { display: block; }
+  .case h4 { margin: 8px 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+  .case p { margin: 0 0 6px; }
+  .hidden { display: none !important; }
+
+  /* ---------- contact ---------- */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 28px; }
+  .contact-info { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 28px; }
+  .contact-info h3 { margin-top: 0; }
+  .contact-info a { color: #bdeafe; }
+  .contact-info .row { display: flex; gap: 12px; align-items: center; margin: 14px 0; }
+  .contact-info .row .icon-link { flex: none; }
+  form { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+  label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+  input, textarea { width: 100%; padding: 11px 13px; border: 1px solid #cfd8e3; border-radius: 9px; font: inherit; font-size: 15px; margin-bottom: 16px; background: #fbfcfd; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent-2); border-color: transparent; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-note { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+
+  footer { background: var(--navy); color: #b8cde0; padding: 34px 0; font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; }
+  footer a { color: #fff; text-decoration: none; margin-right: 14px; }
+
+  /* ---------- interactive extras ---------- */
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 60;
+              background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .nav-tools { display: flex; align-items: center; gap: 6px; }
+  .theme-btn { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #fff; width: 38px; height: 38px;
+               border-radius: 10px; cursor: pointer; font-size: 17px; display: grid; place-items: center; }
+  .theme-btn:hover { background: rgba(255,255,255,.16); }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 44px; align-items: center; }
+  .term { background: #0a1a2b; border: 1px solid rgba(56,189,248,.25); border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.35);
+          font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; overflow: hidden; }
+  .term-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #0e2236; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .term-bar i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .term-bar b { margin-left: 8px; font-weight: 500; color: #8fb3d1; font-size: 12px; }
+  .term-body { padding: 14px 16px 6px; min-height: 238px; color: #cfe3f3; }
+  .term-body div { white-space: pre-wrap; line-height: 1.7; }
+  .term-body .cmd { color: #7dd3fc; }
+  .term-body .ok { color: #6ee7b7; }
+  .term-body .go { color: #fde68a; font-weight: 700; }
+  .term-foot { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px 12px; }
+  .term-foot small { color: #6f90ad; }
+  .run-btn { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 12.5px; cursor: pointer; }
+  .run-btn:disabled { opacity: .5; cursor: default; }
+  .chip.linked { cursor: pointer; border-color: #9edbe3; }
+  .chip.linked::after { content: " ↗"; font-size: 11px; opacity: .6; }
+  .project { transition: transform .2s ease, box-shadow .2s ease; transform-style: preserve-3d; position: relative; overflow: hidden; }
+  .project::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .2s;
+                     background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(14,165,183,.12), transparent 60%); }
+  .project:hover::before { opacity: 1; }
+  .project.match { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .skill-note { display: none; margin: 0 0 16px; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft); color: #0b7482; font-size: 14px; }
+  .skill-note.show { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  .skill-note button { background: none; border: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; }
+  .tl-nav { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 10px; }
+  .tl-nav button { border: 1px solid var(--line); background: var(--card); color: var(--ink); width: 38px; height: 38px; border-radius: 10px; cursor: pointer; font-size: 16px; }
+  .tl-nav button:hover { background: var(--navy); color: #fff; }
+  .to-top { position: fixed; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 12px; border: 0; z-index: 40;
+            background: var(--navy); color: #fff; font-size: 20px; cursor: pointer; box-shadow: var(--shadow);
+            opacity: 0; pointer-events: none; transform: translateY(10px); transition: all .25s; }
+  .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+  .copy-btn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff; border-radius: 8px;
+              padding: 4px 10px; font: inherit; font-size: 12.5px; cursor: pointer; margin-left: auto; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--navy); color: #fff; padding: 10px 18px;
+           border-radius: 10px; font-size: 14px; opacity: 0; transition: all .25s; z-index: 70; pointer-events: none; box-shadow: var(--shadow); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- dark mode ---------- */
+  [data-theme="dark"] { --ink: #e6eef6; --muted: #9db0c3; --line: #22384d; --bg: #0b1623; --card: #10202f; --accent-soft: #0f3340;
+                        --shadow: 0 6px 24px rgba(0,0,0,.35); }
+  [data-theme="dark"] .alt { background: #0e1c2a; }
+  [data-theme="dark"] .about-text p, [data-theme="dark"] .card p { color: #c9d6e2; }
+  [data-theme="dark"] .about-text strong { color: #7dd3fc; }
+  [data-theme="dark"] .chip, [data-theme="dark"] .filter, [data-theme="dark"] .seeking span { background: #132638; color: var(--ink); }
+  [data-theme="dark"] .skill-group { background: #0f1f2e; }
+  [data-theme="dark"] .project .tags span { background: #18304a; color: #cfe0ef; }
+  [data-theme="dark"] .tag, [data-theme="dark"] .metric b, [data-theme="dark"] .progression span, [data-theme="dark"] .skill-note { color: #7fe3ee; }
+  [data-theme="dark"] .metric small { color: #b6d4da; }
+  [data-theme="dark"] .bubble { background: #10202f; }
+  [data-theme="dark"] .gh { color: #7dd3fc; }
+  [data-theme="dark"] input, [data-theme="dark"] textarea { background: #0d1b29; border-color: #2a4258; color: var(--ink); }
+  [data-theme="dark"] .stat { background: #13283c; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; background: var(--navy); padding: 10px 16px 16px; }
+    .nav-links.open { display: flex; }
+    .menu-btn { display: block; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .skill-groups { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 620px) { .term { font-size: 11px; } .term-body { overflow-x: auto; min-height: 200px; } .term-body div { white-space: pre; } .scroll-cue { display: none; } .hero { padding: 80px 0 64px; } .skill-groups { grid-template-columns: 1fr; } .row2 { grid-template-columns: 1fr; } section { padding: 64px 0; } }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a href="#home" class="logo">Magesh<span>.</span>K</a>
+    <div class="nav-tools" style="order:3">
+      <button class="theme-btn" id="themeBtn" aria-label="Switch to dark mode" title="Dark / light mode">🌙</button>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" id="menuBtn">☰</button>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#achievements">Key Achievements</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#more-work">More Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="home">
+  <div class="wrap hero-grid">
+   <div>
+    <span class="badge">Open to opportunities · Mississauga, ON</span>
+    <p class="hello">Hello, I'm</p>
+    <h1>Magesh <em>Kamalanathan</em></h1>
+    <div class="roles" aria-live="polite"><span id="typed">Business Technology Analyst</span><span class="cursor" aria-hidden="true"></span></div>
+    <p class="lead">I test, analyze and coordinate business software so it works the way people need it to: from Oracle ERP accounts payable releases to QA automation, requirements and project reporting.</p>
+    <div class="btns">
+      <a href="#projects" class="btn btn-primary">View My Work →</a>
+      <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+      <div class="socials">
+        <a class="icon-link" href="https://www.linkedin.com/in/magesh-kamalanathan" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a class="icon-link" href="https://github.com/mageshkamalnathan96" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.33-1.77-1.33-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg>
+        </a>
+        <a class="icon-link" href="mailto:magikamal96@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg>
+        </a>
+      </div>
+    </div>
+   </div>
+   <div class="term" aria-label="Animated regression test run">
+     <div class="term-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><b>regression-suite</b></div>
+     <div class="term-body" id="termBody" aria-live="polite"></div>
+     <div class="term-foot"><small>Results from my GitHub projects</small><button class="run-btn" id="runBtn">▶ Run tests</button></div>
+   </div>
+  </div>
+  <a href="#about" class="scroll-cue" aria-label="Scroll down"><span></span>SCROLL DOWN</a>
+</header>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-text reveal">
+      <div class="eyebrow">About Me</div>
+      <h2>Testing, quality and delivery management</h2>
+      <div class="taglines">
+        <span class="tag">QA Analyst</span><span class="tag">Business Technology Analyst</span>
+        <span class="tag">Test Automation</span><span class="tag">Project Management</span>
+      </div>
+      <p>I'm a <strong>Business Technology Analyst at Novamodus Solutions Inc.</strong>, where I work with clients on <strong>Oracle ERP accounts payable</strong>: reproducing issues, tracing errors through API responses and SQL, running regression tests on each release, and showing clients how to use new features.</p>
+      <p>Before that, I worked as a <strong>Software Test Engineer at Ticking Minds</strong> in Chennai, building and running manual and automated tests with <strong>Java, Selenium WebDriver, TestNG/JUnit and Maven</strong>, tracking defects in <strong>Jira and Azure DevOps</strong>, and driving release readiness, including on the eClinicalWorks healthcare project.</p>
+      <p>In Canada I completed a <strong>Postgraduate Certificate in Project Management at Lambton College</strong> and grew from Cook to <strong>Assistant Manager at Edo Japan</strong>, coordinating daily operations, quality audits, KPI tracking, inventory, scheduling, SOP compliance and Excel reporting. I also worked as a Business Analyst at Ethnic Bunny and work part-time as a Concession Coordinator for the City of Mississauga.</p>
+      <p>I'm <strong>fully authorized to work in Canada</strong> and based in Mississauga.</p>
+    </div>
+    <aside class="facts reveal">
+      <h3>At a glance</h3>
+      <dl>
+        <dt>Current</dt><dd>Business Technology Analyst, Novamodus Solutions Inc.</dd>
+        <dt>Location</dt><dd>Mississauga, Ontario, Canada</dd>
+        <dt>Education</dt><dd>PG Certificate, Project Management (Lambton College); B.E., Electrical & Electronics Engineering</dd>
+        <dt>Work status</dt><dd>Fully authorized to work in Canada</dd>
+      </dl>
+      <h3 style="margin-top:18px">Open to roles in</h3>
+      <div class="seeking">
+        <span>Software Development</span><span>Software Testing</span><span>Quality Assurance</span><span>Test Automation</span>
+        <span>QA Management</span><span>Project Management</span><span>IT Management</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="alt" id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Technical Skills</div>
+      <h2>Tools I work with</h2>
+      <p class="hint">Hover to highlight · click a skill marked ↗ to see the projects that use it</p>
+    </div>
+    <div class="skill-groups reveal">
+      <div class="skill-group"><h3>🧪 Testing & QA</h3><div class="chips">
+        <span class="chip">Manual Testing</span><span class="chip">Regression</span><span class="chip">Smoke</span><span class="chip">Functional</span>
+        <span class="chip">End-to-End</span><span class="chip">UAT</span><span class="chip">Test Plans & Cases</span><span class="chip">Defect Management</span>
+        <span class="chip">Requirements Traceability</span><span class="chip">Release Readiness</span></div></div>
+      <div class="skill-group"><h3>⚙️ Test Automation</h3><div class="chips">
+        <span class="chip">Java</span><span class="chip">Selenium WebDriver</span><span class="chip">TestNG / JUnit</span><span class="chip">Maven</span>
+        <span class="chip">Cucumber (BDD)</span><span class="chip">Page Object Model</span><span class="chip">Postman</span><span class="chip">Python / pytest</span><span class="chip">Jenkins</span></div></div>
+      <div class="skill-group"><h3>☁️ Cloud, ERP & Tools</h3><div class="chips">
+        <span class="chip">Microsoft Azure</span><span class="chip">Azure DevOps</span><span class="chip">Oracle ERP (Accounts Payable)</span>
+        <span class="chip">Jira</span><span class="chip">GitHub</span><span class="chip">GitHub Actions</span><span class="chip">Shopify</span></div></div>
+      <div class="skill-group"><h3>📋 Business Analysis</h3><div class="chips">
+        <span class="chip">Requirements Gathering</span><span class="chip">Process Mapping</span><span class="chip">Gap Analysis</span>
+        <span class="chip">Market Research</span><span class="chip">Feasibility Analysis</span><span class="chip">Process Documentation</span><span class="chip">Stakeholder Communication</span></div></div>
+      <div class="skill-group"><h3>📅 Project Management</h3><div class="chips">
+        <span class="chip">Agile / Scrum</span><span class="chip">SDLC / STLC</span><span class="chip">WBS & Scheduling</span><span class="chip">MS Project</span>
+        <span class="chip">Risk Registers</span><span class="chip">Earned Value</span><span class="chip">Status Reporting</span><span class="chip">SOP Compliance</span></div></div>
+      <div class="skill-group"><h3>📊 Data & Reporting</h3><div class="chips">
+        <span class="chip">SQL</span><span class="chip">Advanced Excel</span><span class="chip">Power BI</span><span class="chip">KPI Tracking</span>
+        <span class="chip">pandas</span><span class="chip">Streamlit</span><span class="chip">API Response Tracing</span></div></div>
+    </div>
+    <div class="soft reveal">
+      <h3>Soft Skills</h3>
+      <div class="chips">
+        <span class="chip">🤝 Stakeholder Communication</span><span class="chip">🔍 Attention to Detail</span><span class="chip">🧭 Prioritization</span>
+        <span class="chip">🧩 Problem Solving</span><span class="chip">🗂️ Documentation</span><span class="chip">👥 Team Leadership</span>
+        <span class="chip">🎓 Client Training & Demos</span><span class="chip">🔄 Adaptability</span><span class="chip">⏱️ Time Management</span>
+        <span class="chip">📈 Continuous Improvement</span><span class="chip">🧠 Root Cause Analysis</span><span class="chip">🤲 Cross-functional Collaboration</span>
+        <span class="chip">📣 Presenting to Clients</span><span class="chip">✅ Ownership</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Experience</div>
+      <h2>Career trajectory</h2>
+      <p class="sub">2019 to today. Select a role to see the details.</p>
+    </div>
+    <div class="tl-nav"><button id="tlPrev" aria-label="Previous role">←</button><button id="tlNext" aria-label="Next role">→</button></div>
+    <div class="timeline reveal"><div class="track" id="track" role="tablist" aria-label="Roles"></div></div>
+    <article class="role-card reveal" id="roleCard" role="tabpanel" aria-live="polite"></article>
+  </div>
+</section>
+
+<!-- ================= ACHIEVEMENTS ================= -->
+<section class="alt" id="achievements">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Key Achievements</div>
+      <h2>Results in numbers</h2>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="num" data-to="200" data-suffix="+">0</div><div class="lbl">transactions audited per week at Ticking Minds</div></div>
+      <div class="stat"><div class="num" data-to="92" data-suffix="%">0</div><div class="lbl">defect detection rate maintained</div></div>
+      <div class="stat"><div class="num" data-to="30" data-suffix="%">0</div><div class="lbl">fewer recurring errors through root cause analysis</div></div>
+      <div class="stat"><div class="num" data-to="18" data-suffix="%">0</div><div class="lbl">fewer critical defect escapes</div></div>
+      <div class="stat"><div class="num" data-to="260" data-suffix="+">0</div><div class="lbl">automated tests across 6 GitHub projects</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section id="education">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">Education</div><h2>Where I studied</h2></div>
+    <div class="cards reveal">
+      <div class="card">
+        <h3>🎓 Postgraduate Certificate, Project Management</h3>
+        <div class="org">Lambton College · Mississauga, ON</div>
+        <div class="when">Jan 2023 – Sep 2024</div>
+        <p>Quality, risk and operations management; WBS-based scheduling in MS Project, cost and schedule variance, critical path, risk registers and release readiness reporting.</p>
+      </div>
+      <div class="card">
+        <h3>⚡ Bachelor of Engineering, Electrical & Electronics Engineering</h3>
+        <div class="org">Dhanalakshmi College of Engineering · Chennai, India</div>
+        <div class="when">2014 – 2018</div>
+        <p>Engineering foundation in systems, problem solving and analytical thinking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CERTIFICATIONS ================= -->
+<section class="alt" id="certifications">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">Certifications</div><h2>Continuous learning</h2></div>
+    <div class="cards reveal">
+      <div class="card cert"><div class="ico">📋</div><div><h3>Project Management Foundations</h3></div></div>
+      <div class="card cert"><div class="ico">🧭</div><div><h3>Foundations of Project Management</h3></div></div>
+      <div class="card cert"><div class="ico">✅</div><div><h3>Project Management Foundations: Quality</h3></div></div>
+      <div class="card cert"><div class="ico">🧪</div><div><h3>Software Testing Masterclass</h3></div></div>
+      <div class="card cert"><div class="ico">📅</div><div><h3>Learning Microsoft Project</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Featured Projects</div>
+      <h2>Built and tested end to end</h2>
+      <p class="sub">Every project has automated tests, a CI pipeline and sample output you can open on GitHub. All company names and data are fictional.</p>
+    </div>
+    <div class="filters" id="filters" role="toolbar" aria-label="Filter projects"></div>
+    <div class="skill-note" id="skillNote" role="status"><span id="skillNoteText"></span><button id="clearSkill">Show all projects</button></div>
+    <div class="cards" id="projectGrid"></div>
+  </div>
+</section>
+
+<!-- ================= MORE WORK ================= -->
+<section class="alt" id="more-work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">More Work</div>
+      <h2>Academic and workplace projects</h2>
+    </div>
+    <div class="filters" id="moreFilters" role="toolbar" aria-label="Filter more work"></div>
+    <div class="cards" id="moreGrid"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">Contact</div><h2>Get in touch</h2>
+      <p class="sub">Hiring for software development, testing, QA or management roles? I'd be glad to talk.</p></div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <h3>Contact details</h3>
+        <div class="row"><a class="icon-link" href="mailto:magikamal96@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg></a><a href="mailto:magikamal96@gmail.com">magikamal96@gmail.com</a><button class="copy-btn" id="copyEmail">Copy</button></div>
+        <div class="row"><span class="icon-link" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>Mississauga, Ontario, Canada</div>
+        <div class="row"><a class="icon-link" href="https://www.linkedin.com/in/magesh-kamalanathan" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="https://www.linkedin.com/in/magesh-kamalanathan" target="_blank" rel="noopener">linkedin.com/in/magesh-kamalanathan</a></div>
+        <div class="row"><a class="icon-link" href="https://github.com/mageshkamalnathan96" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.33-1.77-1.33-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg></a><a href="https://github.com/mageshkamalnathan96" target="_blank" rel="noopener">github.com/mageshkamalnathan96</a></div>
+      </div>
+      <form id="contactForm" novalidate>
+        <div class="row2">
+          <div><label for="name">Name</label><input id="name" name="name" required autocomplete="name"></div>
+          <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+        </div>
+        <label for="subject">Subject</label><input id="subject" name="subject" required>
+        <label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+        <p class="form-note" id="formNote">This opens your email app with the message ready to send.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a href="mailto:magikamal96@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/magesh-kamalanathan" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/mageshkamalnathan96" target="_blank" rel="noopener">GitHub</a>
+      <span>Mississauga, ON</span>
+    </div>
+    <div>© 2026 Magesh Kamalanathan · Open to Development, Testing, QA and Management roles · Authorized to work in Canada</div>
+  </div>
+</footer>
+
+<script>
+const GH = "https://github.com/mageshkamalnathan96/";
+
+/* ---------------- experience ---------------- */
+const roles = [
+  { yr: "2019", icon: "📄", short: "Perfect Digital Media", title: "Transmission Executive",
+    org: "Perfect Digital Media Resources (P) Ltd", when: "Jan 2019 – Jun 2020", where: "Chennai, India",
+    points: ["Verified customer documents so every required file was ready before production, keeping work on schedule.",
+             "Contacted clients directly to resolve document discrepancies, maintaining strong client relationships.",
+             "Coordinated hand-offs with internal production teams, tracking deadlines and keeping accurate records.",
+             "Handled HR administration (interview scheduling, employee records, onboarding) and helped organize company events."] },
+  { yr: "2021", icon: "🧪", short: "Ticking Minds", title: "Software Test Engineer",
+    org: "Ticking Minds", when: "Mar 2021 – Jul 2022", where: "Chennai, India",
+    points: ["Designed and executed manual and automated test cases for web and backend applications using Java, Selenium WebDriver, TestNG/JUnit, Maven and BDD concepts.",
+             "Built and maintained regression, smoke and end-to-end automation with the Page Object Model, reusable methods and test data handling.",
+             "Monitored Jenkins regression runs, reviewed failures and captured evidence for release-readiness checks.",
+             "Logged, triaged, retested and closed defects in Jira and Azure DevOps, with traceability from requirements to release sign-off.",
+             "Tested the eClinicalWorks healthcare project, validating workflows, data outputs, business rules and integration points.",
+             "Audited 200+ transactions per week with a defect detection rate above 92%, reducing recurring errors by 30% and critical defect escapes by 18%."] },
+  { yr: "2024", icon: "🍱", short: "Edo Japan", title: "Assistant Manager",
+    org: "Edo Japan", when: "Sep 2024 – Nov 2026", where: "Mississauga, ON",
+    progression: ["Cook · Sep 2024", "Supervisor · Mar 2025", "Assistant Manager · Sep 2025 – Nov 2026"],
+    points: ["Promoted twice, from Cook to Supervisor to Assistant Manager.",
+             "Coordinated daily operations, quality audits, KPI tracking, inventory control and staff scheduling.",
+             "Kept SOP compliance on track and resolved operational issues as they came up.",
+             "Built Excel-based reports to track performance and guide decisions."] },
+  { yr: "2025", icon: "📊", short: "Ethnic Bunny", title: "Business Analyst",
+    org: "Ethnic Bunny", when: "Jan 2025 – Feb 2025", where: "Canada",
+    points: ["Conducted market research and competitive analysis to find demand gaps in the Canadian ethnic food market.",
+             "Led compliance management for kids' and ethnic food products against Canadian food safety regulations and supplier requirements.",
+             "Designed the business model for a kids' tiffin subscription service and ran a feasibility analysis for commercial kitchen rental.",
+             "Led the Shopify website project: defined business requirements, structured content and shaped the user experience.",
+             "Documented business processes and recommended automation and workflow improvements."] },
+  { yr: "2026", icon: "🏛️", short: "Mississauga (part-time)", title: "Concession Coordinator (Part-time)",
+    org: "City of Mississauga", when: "Sep 2026 – Present · Part-time", where: "Mississauga, ON",
+    points: ["Part-time role coordinating concession operations for the City of Mississauga, alongside my full-time position at Novamodus."] },
+  { yr: "2026", icon: "💼", short: "Novamodus", title: "Business Technology Analyst",
+    org: "Novamodus Solutions Inc.", when: "Nov 2026 – Present", where: "Mississauga, ON",
+    points: ["Reproduce Oracle ERP issues with clients and clarify how each transaction should work.",
+             "Trace errors using API responses and SQL, document root causes in Jira and verify fixes with developers.",
+             "Show existing clients how to use new Oracle features in their daily accounts payable work.",
+             "Demonstrate Oracle ERP and Novamodus services to prospective clients considering a switch from other software.",
+             "Run regression tests on accounts payable releases to verify invoice matching, approvals and payment accuracy."] },
+  { yr: "Next", icon: "🚀", short: "Your team?", next: true, title: "Next role",
+    org: "Open to opportunities", when: "", where: "Greater Toronto Area",
+    points: ["Looking for roles in software development, software testing, quality assurance, test automation, QA management and project management.",
+             "Fully authorized to work in Canada. Let's talk: magikamal96@gmail.com"] },
+];
+
+const track = document.getElementById("track");
+const roleCard = document.getElementById("roleCard");
+function showRole(i) {
+  const r = roles[i];
+  [...track.children].forEach((b, j) => { b.classList.toggle("active", j === i); b.setAttribute("aria-selected", j === i); });
+  roleCard.innerHTML = `<h3>${r.title}</h3>
+    <div class="role-meta">${r.org}${r.when ? " · " + r.when : ""} · ${r.where}</div>
+    ${r.progression ? `<div class="progression">${r.progression.map(p => `<span>${p}</span>`).join("")}</div>` : ""}
+    <ul>${r.points.map(p => `<li>${p}</li>`).join("")}</ul>`;
+}
+roles.forEach((r, i) => {
+  const b = document.createElement("button");
+  b.className = "stop" + (r.next ? " next" : "");
+  b.setAttribute("role", "tab");
+  b.innerHTML = `<span class="bubble" aria-hidden="true">${r.icon}</span><span class="yr">${r.yr}</span><span class="nm">${r.short}</span>`;
+  b.addEventListener("click", () => showRole(i));
+  track.appendChild(b);
+});
+showRole(roles.length - 2); // current role
+
+/* ---------------- projects ---------------- */
+const projects = [
+  { name: "AP Invoice AI Regression", cats: ["qa", "ai"], repo: "ap-invoice-ai-regression",
+    tags: ["Java", "Cucumber", "Selenium", "RestAssured", "Postman", "Jenkins", "Python"],
+    metric: ["98.8%", "AI invoice-reading accuracy, guarded by a CI gate"],
+    problem: "Accounts payable teams key invoices by hand and can pay duplicates or wrong amounts. Every release must prove the controls still work.",
+    approach: "Built an AP app that reads invoice PDFs (AI or rules), runs three-way match, duplicate, tax and approval checks, and protected it with a BDD suite (Cucumber, Selenium, RestAssured), a Postman collection and Jenkins pipelines.",
+    outcome: "65 pytest checks, 37 Postman assertions and Cucumber scenarios run on every commit; the build fails if extraction accuracy drops below target." },
+  { name: "Release Readiness Quality Gate", cats: ["qa", "pm"], repo: "release-readiness-quality-gate",
+    tags: ["Python", "JUnit XML", "Cucumber JSON", "Jira", "Jenkins"],
+    metric: ["GO/NO-GO", "decision made automatically from 10 builds of results"],
+    problem: "Go/no-go calls are often made on gut feel, and flaky tests hide real regressions.",
+    approach: "Reads test results across builds, classifies tests (stable, flaky, regression), groups failures by cause and applies gates on pass rate, defects and requirements coverage.",
+    outcome: "Caught a broken approval-limit control the pass rate alone would have missed; a NO-GO stops the Jenkins pipeline. 27 tests." },
+  { name: "AP Reconciliation & Data Validation", cats: ["data", "qa"], repo: "ap-reconciliation-data-validation",
+    tags: ["Python", "pandas", "Excel", "pytest"],
+    metric: ["100%", "of 22 planted defects found, 0 false positives"],
+    problem: "Month-end AP close needs invoices, payments and the General Ledger to agree, and differences take hours to explain.",
+    approach: "14 data-quality and reconciliation rules (duplicates, orphan payments, short payments, missing postings) with an aging report and an Excel workbook.",
+    outcome: "Every cent of the GL difference explained by reconciling items. Testing found and fixed two real defects. 58 tests." },
+  { name: "QA Defect Metrics Dashboard", cats: ["data", "qa"], repo: "qa-defect-metrics-dashboard",
+    tags: ["Python", "Jira REST API", "Streamlit", "matplotlib"],
+    metric: ["6 KPIs", "with RAG status in a weekly quality report"],
+    problem: "QA leads rebuild the same defect metrics in spreadsheets every week.",
+    approach: "Reads a Jira export or the Jira API and calculates leakage, removal efficiency, SLA compliance, reopen rate, density and a root-cause Pareto.",
+    outcome: "Interactive dashboard plus an automatic stakeholder report with recommended actions. 41 tests." },
+  { name: "Project Controls Toolkit", cats: ["pm", "data"], repo: "project-controls-toolkit",
+    tags: ["Python", "Earned Value", "Critical Path", "Excel"],
+    metric: ["SPI 0.87", "schedule risk flagged before the sponsor meeting"],
+    problem: "Weekly status reports take hours and often hide schedule and cost problems.",
+    approach: "Turns a WBS plan and a RAID log into earned value metrics, critical path, variance drivers, a risk heat map and sponsor decisions.",
+    outcome: "Status report, charts and Excel pack generated in seconds; every formula checked against worked examples. 43 tests." },
+  { name: "Azure Partner Success Toolkit", cats: ["azure", "data"], repo: "azure-partner-success-toolkit",
+    tags: ["Microsoft Azure", "Python", "Excel", "Streamlit"],
+    metric: ["89% NRR", "measured across 30 Azure partners"],
+    problem: "Partner managers need to know who is at risk, what is up for renewal and what to offer next.",
+    approach: "Calculates Net Revenue Retention, scores partner health with reasons, lists renewals and suggests Azure Backup, Monitor, Site Recovery and reservation plays.",
+    outcome: "QBR packs, a weighted pipeline forecast and an Excel account review, ready for business-planning calls. 30 tests." },
+];
+const cats = { all: "All", qa: "QA & Automation", pm: "Project Management", data: "Data & Reporting", azure: "Azure & Cloud", ai: "AI" };
+
+const ghIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.33-1.77-1.33-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg>`;
+
+function buildFilters(el, items, catNames, onPick) {
+  const used = ["all", ...Object.keys(catNames).filter(c => c !== "all" && items.some(p => p.cats.includes(c)))];
+  used.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "filter" + (i === 0 ? " active" : "");
+    const n = c === "all" ? items.length : items.filter(p => p.cats.includes(c)).length;
+    b.innerHTML = `${catNames[c]}<span class="n">${n}</span>`;
+    b.addEventListener("click", () => { [...el.children].forEach(x => x.classList.remove("active")); b.classList.add("active"); onPick(c); });
+    el.appendChild(b);
+  });
+}
+
+const grid = document.getElementById("projectGrid");
+projects.forEach((p, i) => {
+  const card = document.createElement("article");
+  card.className = "card project";
+  card.dataset.cats = p.cats.join(" ");
+  card.innerHTML = `<h3>${p.name}</h3>
+    <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>
+    <div class="metric"><b>${p.metric[0]}</b><small>${p.metric[1]}</small></div>
+    <div class="project-actions">
+      <a class="gh" href="${GH}${p.repo}" target="_blank" rel="noopener">${ghIcon} View on GitHub</a>
+      <button class="toggle" aria-expanded="false" aria-controls="case${i}">Case study ▾</button>
+    </div>
+    <div class="case" id="case${i}">
+      <h4>Problem</h4><p>${p.problem}</p>
+      <h4>Approach</h4><p>${p.approach}</p>
+      <h4>Outcome</h4><p>${p.outcome}</p>
+    </div>`;
+  const btn = card.querySelector(".toggle"), cs = card.querySelector(".case");
+  btn.addEventListener("click", () => { const open = cs.classList.toggle("open"); btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Hide case study ▴" : "Case study ▾"; });
+  grid.appendChild(card);
+});
+buildFilters(document.getElementById("filters"), projects, cats,
+  c => [...grid.children].forEach(card => card.classList.toggle("hidden", c !== "all" && !card.dataset.cats.split(" ").includes(c))));
+
+/* ---------------- more work ---------------- */
+const more = [
+  { name: "E-Commerce Web App: End-to-End Testing", cats: ["qa"], org: "Lambton College · 2024",
+    text: "Test plan with 40+ functional, regression and boundary test cases across registration, search, cart, checkout and order confirmation; defects tracked in Azure DevOps; go/no-go test summary report.",
+    tags: ["Test Planning", "Azure DevOps", "Regression"] },
+  { name: "IT Infrastructure & Systems Modernization (Capstone)", cats: ["pm"], org: "Lambton College · 2024",
+    text: "WBS-based schedule in MS Project, baseline budget and capital cost estimates, variance and critical path analysis, risk registers and weekly release readiness reports.",
+    tags: ["MS Project", "WBS", "Risk Register"] },
+  { name: "eClinicalWorks Healthcare QA", cats: ["qa"], org: "Ticking Minds · 2021–2022",
+    text: "Validated healthcare application workflows, data outputs, business rules and integration points as part of the QA team.",
+    tags: ["Healthcare", "Integration Testing", "Jira"] },
+  { name: "Shopify Website Launch", cats: ["ba"], org: "Ethnic Bunny · 2025",
+    text: "Defined business requirements, structured content and shaped the user experience for the brand's Shopify site; analyzed engagement metrics for social media outreach.",
+    tags: ["Requirements", "Shopify", "UX"] },
+  { name: "Kids' Tiffin Subscription Business Model", cats: ["ba"], org: "Ethnic Bunny · 2025",
+    text: "Combined market analysis, a subscription revenue model and regulatory checks; validated meal plans with nutritionists and assessed commercial kitchen rental feasibility.",
+    tags: ["Market Research", "Feasibility", "Compliance"] },
+  { name: "Operations KPI & Audit Reporting", cats: ["pm"], org: "Edo Japan · 2025–2026",
+    text: "Excel-based reports for quality audits, KPIs, inventory and scheduling to guide daily decisions as Supervisor and Assistant Manager.",
+    tags: ["Excel", "KPIs", "SOPs"] },
+];
+const moreCats = { all: "All", qa: "Testing", ba: "Business Analysis", pm: "Project & Operations" };
+const moreGrid = document.getElementById("moreGrid");
+more.forEach(m => {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.dataset.cats = m.cats.join(" ");
+  card.innerHTML = `<h3>${m.name}</h3><div class="org">${m.org}</div><p>${m.text}</p>
+    <div class="project"><div class="tags">${m.tags.map(t => `<span>${t}</span>`).join("")}</div></div>`;
+  moreGrid.appendChild(card);
+});
+buildFilters(document.getElementById("moreFilters"), more, moreCats,
+  c => [...moreGrid.children].forEach(card => card.classList.toggle("hidden", c !== "all" && !card.dataset.cats.split(" ").includes(c))));
+
+/* ---------------- typed roles ---------------- */
+const words = ["Business Technology Analyst", "Software Tester", "QA & Test Automation", "Developer in Test", "Project Manager"];
+const typed = document.getElementById("typed");
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduce) {
+  let w = 0, ch = words[0].length, del = true;
+  setInterval(() => {
+    const word = words[w];
+    ch += del ? -1 : 1;
+    typed.textContent = word.slice(0, ch);
+    if (del && ch === 0) { del = false; w = (w + 1) % words.length; }
+    else if (!del && ch === words[w].length) { del = true; ch += 6; }  // pause on full word
+  }, 85);
+}
+
+/* ---------------- counters + reveal ---------------- */
+function count(el) {
+  const to = +el.dataset.to, suf = el.dataset.suffix || "";
+  if (reduce) { el.textContent = to + suf; return; }
+  const t0 = performance.now(), dur = 1400;
+  (function step(t) { const k = Math.min((t - t0) / dur, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(step); })(t0);
+}
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("visible");
+  e.target.querySelectorAll(".num").forEach(count);
+  io.unobserve(e.target);
+}), { threshold: .15 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ---------------- nav: mobile menu + active link ---------------- */
+const menuBtn = document.getElementById("menuBtn"), navLinks = document.getElementById("navLinks");
+menuBtn.addEventListener("click", () => { const o = navLinks.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
+navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+const sections = [...document.querySelectorAll("header[id], section[id]")];
+window.addEventListener("scroll", () => {
+  const y = window.scrollY + 120;
+  let current = sections[0].id;
+  sections.forEach(s => { if (s.offsetTop <= y) current = s.id; });
+  navLinks.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + (current === "skills" ? "about" : current)));
+}, { passive: true });
+
+/* ---------------- contact form (no server needed: opens the email app) ---------------- */
+document.getElementById("contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, note = document.getElementById("formNote");
+  if (!f.checkValidity()) { note.textContent = "Please fill in every field with a valid email address."; f.reportValidity(); return; }
+  const body = `${f.message.value}\n\n— ${f.name.value} (${f.email.value})`;
+  window.location.href = `mailto:magikamal96@gmail.com?subject=${encodeURIComponent(f.subject.value)}&body=${encodeURIComponent(body)}`;
+  note.textContent = "Your email app should open with the message ready. If it doesn't, write to magikamal96@gmail.com.";
+});
+</script>
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ---------------- theme (remembered per visitor) ---------------- */
+const themeBtn = document.getElementById("themeBtn");
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
+  themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+}
+let savedTheme = null;
+try { savedTheme = localStorage.getItem("mk-theme"); } catch (e) {}
+setTheme(savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+themeBtn.addEventListener("click", () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(t);
+  try { localStorage.setItem("mk-theme", t); } catch (e) {}
+});
+
+/* ---------------- toast ---------------- */
+const toastEl = document.getElementById("toast");
+let toastTimer;
+function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200); }
+
+/* ---------------- progress bar + back to top ---------------- */
+const bar = document.getElementById("progress"), toTop = document.getElementById("toTop");
+window.addEventListener("scroll", () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + "%";
+  toTop.classList.toggle("show", scrollY > 700);
+}, { passive: true });
+toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }));
+
+/* ---------------- terminal: replay a regression run ---------------- */
+const termLines = [
+  ["cmd", "$ mvn test -Dcucumber.filter.tags=\"@regression\""],
+  ["ok",  "  ✓ Three-way match ............... 11 scenarios"],
+  ["ok",  "  ✓ Duplicate invoice prevention ...  5 scenarios"],
+  ["ok",  "  ✓ Approval routing & payments ....  7 scenarios"],
+  ["ok",  "  ✓ Upload & approve (Selenium UI) .  4 scenarios"],
+  ["cmd", "$ npx newman run AP_Invoice_API.postman_collection.json"],
+  ["ok",  "  ✓ 20 requests · 37 assertions passed"],
+  ["cmd", "$ pytest  # across 6 GitHub projects"],
+  ["ok",  "  ✓ 264 passed"],
+  ["go",  "Release readiness: GO ✅"],
+];
+const termBody = document.getElementById("termBody"), runBtn = document.getElementById("runBtn");
+function runTerm() {
+  runBtn.disabled = true; termBody.innerHTML = "";
+  if (reduce) { termLines.forEach(([c, t]) => { const d = document.createElement("div"); d.className = c; d.textContent = t; termBody.appendChild(d); }); runBtn.disabled = false; return; }
+  let i = 0;
+  (function next() {
+    if (i >= termLines.length) { runBtn.disabled = false; runBtn.textContent = "↻ Run again"; return; }
+    const [c, t] = termLines[i++], d = document.createElement("div");
+    d.className = c; termBody.appendChild(d);
+    let k = 0; const speed = c === "cmd" ? 18 : 6;
+    (function type() { d.textContent = t.slice(0, ++k); if (k < t.length) setTimeout(type, speed); else setTimeout(next, c === "cmd" ? 350 : 160); })();
+  })();
+}
+runBtn.addEventListener("click", runTerm);
+setTimeout(runTerm, 700);
+
+/* ---------------- clickable skills -> matching projects ---------------- */
+const skillToTags = {
+  "Java": ["Java"], "Selenium WebDriver": ["Selenium"], "Cucumber (BDD)": ["Cucumber"], "Postman": ["Postman"],
+  "Python / pytest": ["Python"], "Jenkins": ["Jenkins"], "Microsoft Azure": ["Microsoft Azure"],
+  "Jira": ["Jira", "Jira REST API"], "Earned Value": ["Earned Value"], "Advanced Excel": ["Excel"],
+  "pandas": ["pandas"], "Streamlit": ["Streamlit"], "Release Readiness": ["JUnit XML"], "Regression": ["Cucumber", "Selenium", "JUnit XML"],
+};
+const note = document.getElementById("skillNote"), noteText = document.getElementById("skillNoteText");
+function showSkill(skill) {
+  const tags = skillToTags[skill];
+  let n = 0;
+  [...grid.children].forEach(card => {
+    const has = [...card.querySelectorAll(".tags span")].some(s => tags.includes(s.textContent));
+    card.classList.toggle("hidden", !has); card.classList.toggle("match", has); if (has) n++;
+  });
+  [...document.getElementById("filters").children].forEach((f, i) => f.classList.toggle("active", false));
+  noteText.textContent = `${n} project${n === 1 ? "" : "s"} using ${skill}`;
+  note.classList.add("show");
+  document.getElementById("projects").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+}
+document.querySelectorAll("#skills .chip").forEach(ch => {
+  if (!skillToTags[ch.textContent]) return;
+  ch.classList.add("linked"); ch.tabIndex = 0; ch.setAttribute("role", "button");
+  ch.addEventListener("click", () => showSkill(ch.textContent));
+  ch.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showSkill(ch.textContent); } });
+});
+document.getElementById("clearSkill").addEventListener("click", () => {
+  [...grid.children].forEach(c => c.classList.remove("hidden", "match"));
+  note.classList.remove("show");
+  document.querySelector("#filters .filter").classList.add("active");
+});
+document.getElementById("filters").addEventListener("click", () => { note.classList.remove("show"); [...grid.children].forEach(c => c.classList.remove("match")); });
+
+/* ---------------- project cards: tilt + spotlight ---------------- */
+if (!reduce && matchMedia("(hover: hover)").matches) {
+  document.querySelectorAll(".project").forEach(card => {
+    card.addEventListener("mousemove", e => {
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--mx", x * 100 + "%"); card.style.setProperty("--my", y * 100 + "%");
+      card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 4}deg) rotateY(${(x - 0.5) * 5}deg) translateY(-3px)`;
+    });
+    card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+  });
+}
+
+/* ---------------- timeline: arrows + keyboard ---------------- */
+let roleIdx = roles.length - 2;
+function goRole(i) { roleIdx = (i + roles.length) % roles.length; showRole(roleIdx); }
+[...track.children].forEach((b, i) => b.addEventListener("click", () => { roleIdx = i; }));
+document.getElementById("tlPrev").addEventListener("click", () => goRole(roleIdx - 1));
+document.getElementById("tlNext").addEventListener("click", () => goRole(roleIdx + 1));
+track.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") { goRole(roleIdx + 1); track.children[roleIdx].focus(); }
+  if (e.key === "ArrowLeft") { goRole(roleIdx - 1); track.children[roleIdx].focus(); }
+});
+
+/* ---------------- copy email ---------------- */
+document.getElementById("copyEmail").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText("magikamal96@gmail.com"); toast("Email copied: magikamal96@gmail.com"); }
+  catch (e) { toast("Email: magikamal96@gmail.com"); }
+});
+</script>
+</body>
+</html>
